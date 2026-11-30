@@ -38,8 +38,13 @@ Measured on 8 CPU cores with GCC ARM 16.2.0 and clean build directories:
 
 Disabling LTO is not viable: the N0110 DFU image overflows its RAM buffer by
 776 bytes. Forcing eight LTO jobs or disabling LTO compression did not improve
-build time. The main wins are avoiding duplicate work and resuming interrupted
-runs.
+build time.
+
+The duplicate N0100 `make` call costs 0.551 s, or 74.9 s across 136 variants.
+A clean N0110 flasher build costs 3.018 s, so building it once instead of 16
+times saves 45.3 s. The predictable saving is therefore about 120 s on this
+machine. The larger, conditional gain is resuming after a failure without
+redoing completed variants.
 
 Then move the files from `binpack` to the appropriate folder in this repo.
 

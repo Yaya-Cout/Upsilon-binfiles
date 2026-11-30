@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -e
+
 # Script that compiles upsilon for all the given themes
 
 themes=(
@@ -53,22 +55,37 @@ languages=(
 echo Compiling for n100
 echo ---
 
-mkdir binpacks
-mkdir binpacks/n100
+mkdir -p binpacks/n100
 
 for i in "${!themes[@]}"
 do
+    theme_done=true
+    for lang in "${languages[@]}"
+    do
+        if [ ! -f "binpacks/n100/epsilon.onboarding.${themes[i]}.$lang.internal.bin" ]; then
+            theme_done=false
+            break
+        fi
+    done
+    if [ "$theme_done" = true ]; then
+        echo Skipping n100 "${themes[i]}", already built
+        continue
+    fi
+
     make cleanall &> /dev/null
     for lang in "${languages[@]}"
     do
-        echo Compiling for n100 $lang $i out of ${#themes[@]}
-        make -j8 MODEL=n0100 THEME_NAME=${themes[i]} "$([ "${repos[i]}" == "" ] && echo || echo "THEME_REPO=${repos[i]}")" EPSILON_I18N=$lang binpack &> binpacks/n100/${themes[i]}.$lang.log
+        if [ -f "binpacks/n100/epsilon.onboarding.${themes[i]}.$lang.internal.bin" ]; then
+            echo Skipping n100 "${themes[i]}" "$lang", already built
+            continue
+        fi
+
+        echo Compiling for n100 "$lang" "$i" out of ${#themes[@]}
+        make -j8 MODEL=n0100 THEME_NAME="${themes[i]}" "$([ "${repos[i]}" == "" ] && echo || echo "THEME_REPO=${repos[i]}")" EPSILON_I18N="$lang" binpack &> binpacks/n100/"${themes[i]}"."$lang".log
         # Ensure clean build as i18n updates aren't always detected on first build
-        make -j8 MODEL=n0100 THEME_NAME=${themes[i]} "$([ "${repos[i]}" == "" ] && echo || echo "THEME_REPO=${repos[i]}")" EPSILON_I18N=$lang binpack &>> binpacks/n100/${themes[i]}.$lang.log
-        mv output/release/device/n0100/binpack/epsilon.onboarding.internal.bin binpacks/n100/epsilon.onboarding.${themes[i]}.$lang.internal.bin -v
-        mv output/release/device/n0100/binpack/epsilon.onboarding.internal.bin.sha256 binpacks/n100/epsilon.onboarding.${themes[i]}.$lang.internal.bin.sha256 -v
+        make -j8 MODEL=n0100 THEME_NAME="${themes[i]}" "$([ "${repos[i]}" == "" ] && echo || echo "THEME_REPO=${repos[i]}")" EPSILON_I18N="$lang" binpack &>> binpacks/n100/"${themes[i]}"."$lang".log
+        mv output/release/device/n0100/binpack/epsilon.onboarding.internal.bin binpacks/n100/epsilon.onboarding."${themes[i]}"."$lang".internal.bin -v
+        mv output/release/device/n0100/binpack/epsilon.onboarding.internal.bin.sha256 binpacks/n100/epsilon.onboarding."${themes[i]}"."$lang".internal.bin.sha256 -v
         rm output/release/device/n0100/apps/i18n.o output/release/device/n0100/apps/i18n.cpp
     done
 done
-#Avoid crashing the CI
-exit 0

@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -e
+
 # Script that compiles upsilon for all the given themes
 
 themes=(
@@ -40,54 +42,68 @@ repos=(
     "https://github.com/lemoustachu/Upsilon-Themes"
 )
 
-languages=(
-    "en"
-    "fr"
-    "nl"
-    "pt"
-    "it"
-    "de"
-    "es"
-    "hu"
-)
-
 echo Compiling for n110
 echo ---
 
-mkdir binpacks
-mkdir binpacks/n110
+mkdir -p binpacks/n110
 
 for i in "${!themes[@]}"
 do
-    echo Compiling for n110 $i out of ${#themes[@]}
+    theme_done=true
+    for artifact in \
+        "binpacks/n110/epsilon.onboarding.${themes[$i]}.A.bin" \
+        "binpacks/n110/epsilon.onboarding.${themes[$i]}.B.bin" \
+        "binpacks/n110/epsilon.onboarding.${themes[$i]}.external.bin" \
+        "binpacks/n110/epsilon.onboarding.${themes[$i]}.internal.bin" \
+        "binpacks/n110/${themes[$i]}.tgz"
+    do
+        if [ ! -f "$artifact" ]; then
+            theme_done=false
+            break
+        fi
+    done
+    if [ "$theme_done" = true ]; then
+        echo Skipping n110 "${themes[$i]}", already built
+        continue
+    fi
+
+    echo Compiling for n110 "$i" out of ${#themes[@]}
     make cleanall &> /dev/null
-    echo "Compilation start: $(date)" > binpacks/n110/${themes[$i]}.legacy.log
-    make -j8 THEME_NAME=${themes[i]} "$([ "${repos[i]}" == "" ] && echo || echo "THEME_REPO=${repos[i]}")" binpack MODEL=n0110 &>> binpacks/n110/${themes[i]}.legacy.log
-    echo "Compilation end: $(date)" >> binpacks/n110/${themes[$i]}.legacy.log
+    echo "Compilation start: $(date)" > binpacks/n110/"${themes[$i]}".legacy.log
+    make -j8 THEME_NAME="${themes[i]}" "$([ "${repos[i]}" == "" ] && echo || echo "THEME_REPO=${repos[i]}")" binpack MODEL=n0110 &>> binpacks/n110/"${themes[i]}".legacy.log
+    echo "Compilation end: $(date)" >> binpacks/n110/"${themes[$i]}".legacy.log
 
-    echo "Compilation start: $(date)" > binpacks/n110/${themes[$i]}.bl.log
-    make -j8 THEME_NAME=${themes[i]} "$([ "${repos[i]}" == "" ] && echo || echo "THEME_REPO=${repos[i]}")" &>> binpacks/n110/${themes[i]}.bl.log
-    echo "Compilation start: $(date)" >> binpacks/n110/${themes[$i]}.bl.log
+    echo "Compilation start: $(date)" > binpacks/n110/"${themes[$i]}".bl.log
+    make -j8 THEME_NAME="${themes[i]}" "$([ "${repos[i]}" == "" ] && echo || echo "THEME_REPO=${repos[i]}")" &>> binpacks/n110/"${themes[i]}".bl.log
+    echo "Compilation start: $(date)" >> binpacks/n110/"${themes[$i]}".bl.log
 
-    mv output/release/device/bootloader/epsilon.onboarding.A.bin binpacks/n110/epsilon.onboarding.${themes[$i]}.A.bin
-    mv output/release/device/bootloader/epsilon.onboarding.B.bin binpacks/n110/epsilon.onboarding.${themes[$i]}.B.bin
+    mv output/release/device/n0110-bootloader/epsilon.onboarding.A.bin binpacks/n110/epsilon.onboarding."${themes[$i]}".A.bin
+    mv output/release/device/n0110-bootloader/epsilon.onboarding.B.bin binpacks/n110/epsilon.onboarding."${themes[$i]}".B.bin
 
-    mv "output/release/device/n0110/binpack-n0110-$(git rev-parse HEAD | head -c 7).tgz" binpacks/n110/${themes[$i]}.tgz
+    mv "output/release/device/n0110/binpack-n0110-$(git rev-parse HEAD | head -c 7).tgz" binpacks/n110/"${themes[$i]}".tgz
 
-    mv output/release/device/n0110/binpack/epsilon.onboarding.external.bin binpacks/n110/epsilon.onboarding.${themes[i]}.external.bin
-    mv output/release/device/n0110/binpack/epsilon.onboarding.internal.bin binpacks/n110/epsilon.onboarding.${themes[i]}.internal.bin
+    mv output/release/device/n0110/binpack/epsilon.onboarding.external.bin binpacks/n110/epsilon.onboarding."${themes[i]}".external.bin
+    mv output/release/device/n0110/binpack/epsilon.onboarding.internal.bin binpacks/n110/epsilon.onboarding."${themes[i]}".internal.bin
 done
 
-mv output/release/device/n0110/binpack/flasher.light.bin binpacks/n110/flasher.light.bin
+if [ -f output/release/device/n0110/binpack/flasher.light.bin ]; then
+    mv output/release/device/n0110/binpack/flasher.light.bin binpacks/n110/flasher.light.bin
+fi
+if [ ! -f binpacks/n110/flasher.light.bin ]; then
+    make -j8 flasher.light.bin MODEL=n0110 &> binpacks/n110/flasher.light.log
+    mv output/release/device/n0110/flasher.light.bin binpacks/n110/flasher.light.bin
+fi
 
-echo Building bootloader...
-make -j8 MODEL=n0110 bootloader &> binpacks/n110/bootloader.log
-mv output/release/device/n0110/bootloader.bin binpacks/n110/bootloader.bin
+if [ ! -f binpacks/n110/bootloader.bin ]; then
+    echo Building bootloader...
+    make -j8 MODEL=n0110 bootloader &> binpacks/n110/bootloader.log
+    mv output/release/device/n0110/bootloader.bin binpacks/n110/bootloader.bin
+fi
 
 echo Generating checksums...
 for bin in binpacks/n110/*.bin
 do
-    shasum -a 256 -b $bin > $bin.sha256
+    shasum -a 256 -b "$bin" > "$bin".sha256
 done
 
 #Build simulators

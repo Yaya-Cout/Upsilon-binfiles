@@ -15,6 +15,32 @@ bash ./prebuild-n110.bash
 This command have to be run at Upsilon repo root after copying the scripts from
 the `scripts/` folder of this repo.
 
+The release scripts keep a separate build directory for every variant. If a
+build fails, run the same command again: completed variants are skipped and the
+interrupted variant resumes from its existing objects. `JOBS`, `OUTPUT_ROOT`,
+`BINPACK_ROOT` and `ONLY_THEME` can be set in the environment. `ONLY_LANGUAGE`
+is N0100 only. The N0110 script builds the flasher only once.
+
+## Local build measurements
+
+Measured on 8 CPU cores with GCC ARM 16.2.0 and clean build directories:
+
+| Test | Result |
+| --- | --- |
+| N0110 `epsilon_dark`, default LTO | 33.2 to 39.2 s |
+| N0100 `upsilon_light` French, default LTO | 29.6 to 30.7 s |
+| N0100 French with `ccache` | 29.8 s to 24.3 s |
+| N0110 with `ccache` | 40.3 s to 39.8 s |
+| Two N0100 builds, sequential `-j8` | 58.6 s |
+| Two N0100 builds, concurrent `-j4` | 68.8 s |
+| Resume N0100 from existing objects | 0.543 s |
+| Skip a completed N0110 variant | 0.030 s |
+
+Disabling LTO is not viable: the N0110 DFU image overflows its RAM buffer by
+776 bytes. Forcing eight LTO jobs or disabling LTO compression did not improve
+build time. The main wins are avoiding duplicate work and resuming interrupted
+runs.
+
 Then move the files from `binpack` to the appropriate folder in this repo.
 
 Build files not built by the scripts:

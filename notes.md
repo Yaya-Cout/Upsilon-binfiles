@@ -15,11 +15,6 @@ bash ./prebuild-n110.bash
 This command have to be run at Upsilon repo root after copying the scripts from
 the `scripts/` folder of this repo.
 
-The scripts skip themes and languages whose output files already exist. If a
-build fails, run the same script again: completed variants are kept and the
-missing ones are rebuilt. The theme `cleanall`, language `rm` and double `make`
-are unchanged.
-
 Then move the files from `binpack` to the appropriate folder in this repo.
 
 Build files not built by the scripts:

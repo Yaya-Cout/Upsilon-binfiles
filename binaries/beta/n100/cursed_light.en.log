@@ -7,7 +7,7 @@
 [91m[36m         /_/                                   
 [0;34m          - When Epsiloff and Omegout          [0m
 
-[32mBuilding U1.1.2-E15.5.0
+[32mBuilding U1.2.0-E15.5.0
 [32m  Targeting Numworks n0100
 [32m    Building on Linux amd64
 [0m[39m
@@ -20,13 +20,13 @@ I18N    apps/i18n.cpp
 QSTRDAT python/port/genhdr/qstrdefs.generated.h
 THEME   escher/palette.h
 HOSTCC  escher/image/inliner
-CXX     ion/src/device/shared/usb/boot.o
 HOSTCC  kandinsky/fonts/rasterizer
-Cloning https://github.com/Syycorax/Omega-cursed into /home/neo/Documents/Code/Upsilon/themes/themes/git/Omega-cursed...
+CXX     ion/src/device/shared/usb/boot.o
 RASTER  kandinsky/fonts/ItalicSmallFontExtended.cpp
 RASTER  kandinsky/fonts/ItalicLargeFontExtended.cpp
 RASTER  kandinsky/fonts/LargeFontExtended.cpp
 RASTER  kandinsky/fonts/SmallFontExtended.cpp
+Cloning https://github.com/Syycorax/Omega-cursed into /home/neo/Documents/Code/Upsilon/themes/themes/git/Omega-cursed...
 ERROR: Theme cursed_light doesn't exist!
 make: *** [escher/Makefile:13: output/release/device/n0100/escher/palette.h] Error 3
 [91m[36m         __  __      ______ ____   ____   _____
@@ -38,7 +38,7 @@ make: *** [escher/Makefile:13: output/release/device/n0100/escher/palette.h] Err
 [91m[36m         /_/                                   
 [0;34m          - When Epsiloff and Omegout          [0m
 
-[32mBuilding U1.1.2-E15.5.0
+[32mBuilding U1.2.0-E15.5.0
 [32m  Targeting Numworks n0100
 [32m    Building on Linux amd64
 [0m[39m

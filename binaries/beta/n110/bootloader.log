@@ -7,7 +7,7 @@
 [91m[36m         /_/                                   
 [0;34m          - When Epsiloff and Omegout          [0m
 
-[32mBuilding U1.1.2-E15.5.0
+[32mBuilding U1.2.0-E15.5.0
 [32m  Targeting Numworks n0110
 [32m    Building on Linux amd64
 [0m[39m
@@ -18,6 +18,12 @@ CXX     bootloader/recovery.o
 CXX     bootloader/trampoline.o
 CXX     bootloader/usb_data.o
 CXX     bootloader/utility.o
+CC      bootloader/boot/isr.o
+CXX     bootloader/boot/rt0.o
+CXX     bootloader/drivers/board.o
+CXX     bootloader/drivers/stm32_drivers.o
+CXX     bootloader/interface/menus/about.o
+CXX     bootloader/interface/menus/crash.o
 In file included from ./bootloader/interface/menus/home.h:4,
                  from bootloader/boot.cpp:7:
 ./bootloader/interface/src/menu.h: In constructor 'Bootloader::Menu::Menu(KDColor, KDColor, const char*, const char*, bool, int)':
@@ -42,13 +48,8 @@ In file included from ./bootloader/interface/menus/home.h:4,
 ./bootloader/interface/src/menu.h:16:14: warning: pure virtual 'virtual void Bootloader::Menu::setup()' called from constructor
    16 |         setup();
       |         ~~~~~^~
-CC      bootloader/boot/isr.o
-CXX     bootloader/boot/rt0.o
-CXX     bootloader/drivers/board.o
-CXX     ion/src/device/bootloader/drivers/usb_desc.o
-CXX     ion/src/device/bootloader/usb/calculator.o
-In file included from ./bootloader/interface/menus/slot_recovery.h:4,
-                 from bootloader/recovery.cpp:12:
+In file included from bootloader/interface/menus/about.h:4,
+                 from bootloader/interface/menus/about.cpp:1:
 ./bootloader/interface/src/menu.h: In constructor 'Bootloader::Menu::Menu(KDColor, KDColor, const char*, const char*, bool, int)':
 ./bootloader/interface/src/menu.h:117:20: warning: 'Bootloader::Menu::m_title' will be initialized after [-Wreorder]
   117 |       const char * m_title;
@@ -71,55 +72,9 @@ In file included from ./bootloader/interface/menus/slot_recovery.h:4,
 ./bootloader/interface/src/menu.h:16:14: warning: pure virtual 'virtual void Bootloader::Menu::setup()' called from constructor
    16 |         setup();
       |         ~~~~~^~
-bootloader/recovery.cpp: In static member function 'static Bootloader::Recovery::CrashedSlot Bootloader::Recovery::getSlotConcerned()':
-bootloader/recovery.cpp:55:8: warning: variable 'isBCrashed' set but not used [-Wunused-but-set-variable]
-   55 |   bool isBCrashed = false;
-      |        ^~~~~~~~~~
-CXX     ion/src/device/bootloader/usb/dfu_interface.o
-bootloader/boot.cpp: In static member function 'static void Bootloader::Boot::jumpToInternalBootloader()':
-bootloader/boot.cpp:171:1: warning: 'noreturn' function does return
-  171 | }
-      | ^
-CXX     ion/src/device/bootloader/usb/dfu_xip.o
-CXX     ion/src/device/bootloader/usb/stack/descriptor/bos_descriptor.o
-CXX     ion/src/device/bootloader/usb/stack/descriptor/configuration_descriptor.o
-CXX     ion/src/device/bootloader/usb/stack/descriptor/descriptor.o
-ion/src/device/bootloader/usb/dfu_interface.cpp: In member function 'void Ion::Device::USB::DFUInterface::eraseMemoryIfNeeded()':
-ion/src/device/bootloader/usb/dfu_interface.cpp:214:31: warning: variable 'config' set but not used [-Wunused-but-set-variable]
-  214 |   Bootloader::ProtectionState config = getDfuConfig();
-      |                               ^~~~~~
-ion/src/device/bootloader/usb/dfu_interface.cpp: In member function 'void Ion::Device::USB::DFUInterface::writeOnMemory()':
-ion/src/device/bootloader/usb/dfu_interface.cpp:236:33: warning: variable 'config' set but not used [-Wunused-but-set-variable]
-  236 |     Bootloader::ProtectionState config = getDfuConfig();
-      |                                 ^~~~~~
-CXX     ion/src/device/bootloader/usb/stack/descriptor/device_capability_descriptor.o
-CXX     ion/src/device/bootloader/usb/stack/descriptor/device_descriptor.o
-CXX     ion/src/device/bootloader/usb/stack/descriptor/dfu_functional_descriptor.o
-CXX     ion/src/device/bootloader/usb/stack/descriptor/extended_compat_id_descriptor.o
-CXX     ion/src/device/bootloader/usb/stack/descriptor/interface_descriptor.o
-CXX     ion/src/device/bootloader/usb/stack/descriptor/language_id_string_descriptor.o
-CXX     ion/src/device/bootloader/usb/stack/descriptor/microsoft_os_string_descriptor.o
-CXX     ion/src/device/bootloader/usb/stack/descriptor/platform_device_capability_descriptor.o
-CXX     ion/src/device/bootloader/usb/stack/descriptor/string_descriptor.o
-CXX     ion/src/device/bootloader/usb/stack/descriptor/url_descriptor.o
-CXX     ion/src/device/bootloader/usb/stack/descriptor/webusb_platform_descriptor.o
-bootloader/boot/rt0.cpp:34:55: warning: FP registers might be clobbered despite 'interrupt' attribute: compile with '-mgeneral-regs-only' [-Wattributes]
-   34 | void __attribute__((interrupt, noinline)) isr_systick() {
-      |                                                       ^
-CXX     ion/src/device/bootloader/usb/stack/device.o
-CXX     ion/src/device/bootloader/usb/stack/endpoint0.o
-CXX     ion/src/device/bootloader/usb/stack/interface.o
-CXX     ion/src/device/bootloader/usb/stack/request_recipient.o
-CXX     ion/src/device/bootloader/usb/stack/setup_packet.o
-CXX     ion/src/device/bootloader/usb/stack/streamable.o
-CXX     bootloader/drivers/stm32_drivers.o
-CXX     bootloader/interface/menus/about.o
-CXX     bootloader/interface/menus/crash.o
 CXX     bootloader/interface/menus/dfu.o
-CXX     bootloader/interface/menus/home.o
-CXX     bootloader/interface/menus/installer.o
-In file included from bootloader/interface/menus/about.h:4,
-                 from bootloader/interface/menus/about.cpp:1:
+In file included from ./bootloader/interface/menus/slot_recovery.h:4,
+                 from bootloader/recovery.cpp:12:
 ./bootloader/interface/src/menu.h: In constructor 'Bootloader::Menu::Menu(KDColor, KDColor, const char*, const char*, bool, int)':
 ./bootloader/interface/src/menu.h:117:20: warning: 'Bootloader::Menu::m_title' will be initialized after [-Wreorder]
   117 |       const char * m_title;
@@ -166,6 +121,15 @@ In file included from bootloader/interface/menus/crash.h:4,
 ./bootloader/interface/src/menu.h:16:14: warning: pure virtual 'virtual void Bootloader::Menu::setup()' called from constructor
    16 |         setup();
       |         ~~~~~^~
+CXX     bootloader/interface/menus/home.o
+bootloader/recovery.cpp: In static member function 'static Bootloader::Recovery::CrashedSlot Bootloader::Recovery::getSlotConcerned()':
+bootloader/recovery.cpp:55:8: warning: variable 'isBCrashed' set but not used [-Wunused-but-set-variable]
+   55 |   bool isBCrashed = false;
+      |        ^~~~~~~~~~
+bootloader/boot.cpp: In static member function 'static void Bootloader::Boot::jumpToInternalBootloader()':
+bootloader/boot.cpp:172:1: warning: 'noreturn' function does return
+  172 | }
+      | ^
 In file included from bootloader/interface/menus/dfu.h:4,
                  from bootloader/interface/menus/dfu.cpp:1:
 ./bootloader/interface/src/menu.h: In constructor 'Bootloader::Menu::Menu(KDColor, KDColor, const char*, const char*, bool, int)':
@@ -190,6 +154,9 @@ In file included from bootloader/interface/menus/dfu.h:4,
 ./bootloader/interface/src/menu.h:16:14: warning: pure virtual 'virtual void Bootloader::Menu::setup()' called from constructor
    16 |         setup();
       |         ~~~~~^~
+CXX     bootloader/interface/menus/installer.o
+CXX     bootloader/interface/menus/slot_recovery.o
+CXX     bootloader/interface/menus/upsilon_recovery.o
 In file included from bootloader/interface/menus/home.h:4,
                  from bootloader/interface/menus/home.cpp:1:
 ./bootloader/interface/src/menu.h: In constructor 'Bootloader::Menu::Menu(KDColor, KDColor, const char*, const char*, bool, int)':
@@ -214,6 +181,7 @@ In file included from bootloader/interface/menus/home.h:4,
 ./bootloader/interface/src/menu.h:16:14: warning: pure virtual 'virtual void Bootloader::Menu::setup()' called from constructor
    16 |         setup();
       |         ~~~~~^~
+CXX     bootloader/interface/menus/warning.o
 In file included from bootloader/interface/menus/installer.h:4,
                  from bootloader/interface/menus/installer.cpp:1:
 ./bootloader/interface/src/menu.h: In constructor 'Bootloader::Menu::Menu(KDColor, KDColor, const char*, const char*, bool, int)':
@@ -238,12 +206,6 @@ In file included from bootloader/interface/menus/installer.h:4,
 ./bootloader/interface/src/menu.h:16:14: warning: pure virtual 'virtual void Bootloader::Menu::setup()' called from constructor
    16 |         setup();
       |         ~~~~~^~
-CXX     bootloader/interface/menus/slot_recovery.o
-CXX     bootloader/interface/menus/upsilon_recovery.o
-CXX     bootloader/interface/menus/warning.o
-CXX     bootloader/interface/src/menu.o
-CXX     bootloader/interface/static/interface.o
-CXX     bootloader/slots/kernel_header.o
 In file included from bootloader/interface/menus/slot_recovery.h:4,
                  from bootloader/interface/menus/slot_recovery.cpp:1:
 ./bootloader/interface/src/menu.h: In constructor 'Bootloader::Menu::Menu(KDColor, KDColor, const char*, const char*, bool, int)':
@@ -292,6 +254,8 @@ In file included from bootloader/interface/menus/upsilon_recovery.h:4,
 ./bootloader/interface/src/menu.h:16:14: warning: pure virtual 'virtual void Bootloader::Menu::setup()' called from constructor
    16 |         setup();
       |         ~~~~~^~
+CXX     bootloader/interface/src/menu.o
+CXX     bootloader/interface/static/interface.o
 In file included from bootloader/interface/menus/warning.h:4,
                  from bootloader/interface/menus/warning.cpp:1:
 ./bootloader/interface/src/menu.h: In constructor 'Bootloader::Menu::Menu(KDColor, KDColor, const char*, const char*, bool, int)':
@@ -316,9 +280,7 @@ In file included from bootloader/interface/menus/warning.h:4,
 ./bootloader/interface/src/menu.h:16:14: warning: pure virtual 'virtual void Bootloader::Menu::setup()' called from constructor
    16 |         setup();
       |         ~~~~~^~
-CXX     bootloader/slots/slot.o
-CXX     bootloader/slots/slot_exam_mode.o
-CXX     bootloader/slots/userland_header.o
+CXX     bootloader/slots/bootloader_header.o
 In file included from bootloader/interface/src/menu.cpp:1:
 ./bootloader/interface/src/menu.h: In constructor 'Bootloader::Menu::Menu(KDColor, KDColor, const char*, const char*, bool, int)':
 ./bootloader/interface/src/menu.h:117:20: warning: 'Bootloader::Menu::m_title' will be initialized after [-Wreorder]
@@ -342,6 +304,13 @@ In file included from bootloader/interface/src/menu.cpp:1:
 ./bootloader/interface/src/menu.h:16:14: warning: pure virtual 'virtual void Bootloader::Menu::setup()' called from constructor
    16 |         setup();
       |         ~~~~~^~
+CXX     bootloader/slots/kernel_header.o
+CXX     bootloader/slots/slot.o
+CXX     bootloader/slots/slot_exam_mode.o
+CXX     bootloader/slots/userland_header.o
+bootloader/boot/rt0.cpp:34:55: warning: FP registers might be clobbered despite 'interrupt' attribute: compile with '-mgeneral-regs-only' [-Wattributes]
+   34 | void __attribute__((interrupt, noinline)) isr_systick() {
+      |                                                       ^
 bootloader/slots/slot_exam_mode.cpp: In static member function 'static uint8_t Bootloader::ExamMode::SlotsExamMode::FetchSlotExamMode(const char*, const char*)':
 bootloader/slots/slot_exam_mode.cpp:47:12: warning: comparison with string literal results in unspecified behavior [-Waddress]
    47 |   if (Slot == "A") {
@@ -353,5 +322,5 @@ bootloader/slots/slot_exam_mode.cpp:80:19: warning: comparison with string liter
    80 |   } else if (Slot == "Khi") {
       |              ~~~~~^~~~~~~~
 LD      bootloader.elf
-/usr/lib/gcc/arm-none-eabi/13.2.0/../../../../arm-none-eabi/bin/ld: warning: output/release/device/n0110/bootloader.elf has a LOAD segment with RWX permissions
+/usr/arm-none-eabi/bin/ld: warning: output/release/device/n0110/bootloader.elf has a LOAD segment with RWX permissions
 OBJCOPY bootloader.bin

@@ -1,0 +1,28 @@
+Compilation start: Wed Dec  2 11:03:12 PM CET 2026
+[91m[36m         __  __      ______ ____   ____   _____
+[91m[36m        / / / /_____/ ,____/_/ /  / __ \/'_   /
+[91m[36m       / / / / __ '/ /____/ / /  / / / / / / / 
+[91m[36m      / /_/ / /_/ /___,  / / /__/ /_/ / / / /  
+[91m[36m      \____/ ____/______/_/____/\____/_/ /_/   
+[91m[36m          / /                                  
+[91m[36m         /_/                                   
+[0;34m          - When Epsiloff and Omegout          [0m
+
+[32mBuilding U1.2.0-E15.5.0
+[32m  Targeting Numworks n0115-bootloader
+[32m    Building on Linux amd64
+[0m[39m
+CXX     ion/src/device/n0110/drivers/external_flash.o
+CXX     ion/src/device/n0115/drivers/external_flash_gpio.o
+I18N    apps/i18n.cpp
+APPS_LAYOUTapps/home/apps_layout.cpp
+THEME   escher/palette.h
+QSTRDAT python/port/genhdr/qstrdefs.generated.h
+HOSTCC  escher/image/inliner
+CXX     ion/src/device/shared/usb/boot.o
+HOSTCC  kandinsky/fonts/rasterizer
+Cloning https://github.com/Syycorax/Omega-cursed into /home/neo/Documents/Code/Upsilon/themes/themes/git/Omega-cursed...
+ERROR: Theme cursed_light doesn't exist!
+make: *** [escher/Makefile:13: output/release/device/n0115-bootloader/escher/palette.h] Error 3
+make: *** Waiting for unfinished jobs....
+Compilation start: Wed Dec  2 11:03:14 PM CET 2026

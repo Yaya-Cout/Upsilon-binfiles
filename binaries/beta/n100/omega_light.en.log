@@ -7,7 +7,7 @@
 [91m[36m         /_/                                   
 [0;34m          - When Epsiloff and Omegout          [0m
 
-[32mBuilding U1.1.2-E15.5.0
+[32mBuilding U1.2.0-E15.5.0
 [32m  Targeting Numworks n0100
 [32m    Building on Linux amd64
 [0m[39m
@@ -35,8 +35,8 @@ ICON    apps/probability/images/poisson_icon.png
 ICON    apps/probability/images/student_icon.png
 ICON    apps/probability/images/uniform_icon.png
 CXX     ion/src/device/n0100/drivers/cache.o
-I18N    apps/i18n.cpp
 APPS_LAYOUTapps/home/apps_layout.cpp
+I18N    apps/i18n.cpp
 QSTRDAT python/port/genhdr/qstrdefs.generated.h
 THEME   escher/palette.h
 ICON    apps/atomic/atomic_icon.png
@@ -49,8 +49,8 @@ ICON    apps/probability/images/calcul1_icon.png
 ICON    apps/probability/images/calcul2_icon.png
 ICON    apps/probability/images/calcul3_icon.png
 ICON    apps/probability/images/calcul4_icon.png
-ICON    apps/probability/images/focused_calcul1_icon.png
 ICON    apps/probability/images/focused_calcul2_icon.png
+ICON    apps/probability/images/focused_calcul1_icon.png
 ICON    apps/probability/images/focused_calcul3_icon.png
 ICON    apps/probability/images/focused_calcul4_icon.png
 ICON    apps/regression/regression_icon.png
@@ -135,7 +135,7 @@ In file included from ./apps/calculation/../shared/../apps_container.h:10,
 ./apps/calculation/../shared/../math_toolbox.h:12:8: warning: 'virtual bool MathToolbox::selectLeaf(int, bool)' was hidden [-Woverloaded-virtual=]
    12 |   bool selectLeaf(int selectedRow, bool quitToolbox) override;
       |        ^~~~~~~~~~
-In file included from ./apps/rpn/app.h:11,
+In file included from ./apps/rpn/app.h:12,
                  from <command-line>:
 ./apps/rpn/rpn_toolbox.h:17:8: note:   by 'bool Rpn::Toolbox::selectLeaf(int)'
    17 |   bool selectLeaf(int selectedRow);
@@ -150,7 +150,7 @@ In file included from ./apps/calculation/../shared/../apps_container.h:10,
 ./apps/calculation/../shared/../math_toolbox.h:12:8: warning: 'virtual bool MathToolbox::selectLeaf(int, bool)' was hidden [-Woverloaded-virtual=]
    12 |   bool selectLeaf(int selectedRow, bool quitToolbox) override;
       |        ^~~~~~~~~~
-In file included from ./apps/rpn/app.h:11,
+In file included from ./apps/rpn/app.h:12,
                  from <command-line>:
 ./apps/rpn/rpn_toolbox.h:17:8: note:   by 'bool Rpn::Toolbox::selectLeaf(int)'
    17 |   bool selectLeaf(int selectedRow);
@@ -181,8 +181,6 @@ CXX     apps/calculation/additional_outputs/trigonometry_graph_cell.o
 CXX     apps/calculation/additional_outputs/trigonometry_list_controller.o
 CXX     apps/calculation/additional_outputs/trigonometry_model.o
 CXX     apps/calculation/additional_outputs/unit_list_controller.o
-INLINER apps/calculation/calculation_icon.cpp
-CXX     apps/calculation/calculation.o
 apps/calculation/additional_outputs/second_degree_list_controller.cpp: In member function 'virtual void Calculation::SecondDegreeListController::setExpression(Poincare::Expression)':
 apps/calculation/additional_outputs/second_degree_list_controller.cpp:41:7: warning: unused variable 'degree' [-Wunused-variable]
    41 |   int degree = m_expression.getPolynomialReducedCoefficients(
@@ -192,6 +190,8 @@ apps/calculation/additional_outputs/second_degree_list_controller.cpp:274:21: wa
   274 |     return std::move(e.childAtIndex(0).clone());
       |            ~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~
 apps/calculation/additional_outputs/second_degree_list_controller.cpp:274:21: note: remove 'std::move' call
+INLINER apps/calculation/calculation_icon.cpp
+CXX     apps/calculation/calculation.o
 CXX     apps/calculation/calculation_icon.o
 CXX     apps/calculation/calculation_store.o
 CXX     apps/calculation/edit_expression_controller.o
@@ -299,7 +299,7 @@ In file included from ./apps/calculation/../shared/../apps_container.h:10,
 ./apps/calculation/../shared/../math_toolbox.h:12:8: warning: 'virtual bool MathToolbox::selectLeaf(int, bool)' was hidden [-Woverloaded-virtual=]
    12 |   bool selectLeaf(int selectedRow, bool quitToolbox) override;
       |        ^~~~~~~~~~
-In file included from ./apps/rpn/app.h:11,
+In file included from ./apps/rpn/app.h:12,
                  from <command-line>:
 ./apps/rpn/rpn_toolbox.h:17:8: note:   by 'bool Rpn::Toolbox::selectLeaf(int)'
    17 |   bool selectLeaf(int selectedRow);
@@ -320,7 +320,6 @@ CXX     apps/probability/images/calcul1_icon.o
 CXX     apps/probability/images/calcul2_icon.o
 CXX     apps/probability/images/calcul3_icon.o
 CXX     apps/probability/images/calcul4_icon.o
-CXX     apps/probability/images/focused_calcul1_icon.o
 CXX     apps/probability/images/focused_calcul2_icon.o
 CXX     apps/probability/images/focused_calcul3_icon.o
 CXX     apps/probability/images/focused_calcul4_icon.o
@@ -355,8 +354,8 @@ INLINER apps/probability/images/focused_uniform_icon.cpp
 INLINER apps/probability/images/geometric_icon.cpp
 INLINER apps/probability/images/normal_icon.cpp
 INLINER apps/probability/images/poisson_icon.cpp
-INLINER apps/probability/images/uniform_icon.cpp
 INLINER apps/probability/images/student_icon.cpp
+INLINER apps/probability/images/uniform_icon.cpp
 CXX     apps/probability/distribution_curve_view.o
 CXX     apps/probability/image_cell.o
 CXX     apps/probability/images/binomial_icon.o
@@ -364,14 +363,15 @@ CXX     apps/probability/images/chi_squared_icon.o
 CXX     apps/probability/images/exponential_icon.o
 CXX     apps/probability/images/fisher_icon.o
 CXX     apps/probability/images/focused_binomial_icon.o
+CXX     apps/probability/images/focused_calcul1_icon.o
 CXX     apps/probability/images/focused_chi_squared_icon.o
 CXX     apps/probability/images/focused_exponential_icon.o
 CXX     apps/probability/images/focused_fisher_icon.o
 CXX     apps/probability/images/focused_geometric_icon.o
 CXX     apps/probability/images/focused_normal_icon.o
 CXX     apps/probability/images/focused_poisson_icon.o
-CXX     apps/probability/images/focused_uniform_icon.o
 CXX     apps/probability/images/focused_student_icon.o
+CXX     apps/probability/images/focused_uniform_icon.o
 CXX     apps/probability/images/geometric_icon.o
 CXX     apps/probability/images/normal_icon.o
 CXX     apps/probability/images/poisson_icon.o
@@ -416,14 +416,6 @@ CXX     apps/rpn/rpn_stack_controller.o
 CXX     apps/rpn/rpn_toolbox.o
 INLINER apps/sequence/sequence_icon.cpp
 CXX     apps/sequence/graph/curve_parameter_controller.o
-In file included from apps/rpn/rpn_toolbox.h:6,
-                 from apps/rpn/rpn_toolbox.cpp:1:
-./apps/math_toolbox.h:12:8: warning: 'virtual bool MathToolbox::selectLeaf(int, bool)' was hidden [-Woverloaded-virtual=]
-   12 |   bool selectLeaf(int selectedRow, bool quitToolbox) override;
-      |        ^~~~~~~~~~
-apps/rpn/rpn_toolbox.h:17:8: note:   by 'bool Rpn::Toolbox::selectLeaf(int)'
-   17 |   bool selectLeaf(int selectedRow);
-      |        ^~~~~~~~~~
 CXX     apps/sequence/graph/curve_view_range.o
 In file included from apps/rpn/../shared/../apps_container.h:10,
                  from apps/rpn/../shared/text_field_delegate_app.h:8,
@@ -433,8 +425,16 @@ In file included from apps/rpn/../shared/../apps_container.h:10,
 apps/rpn/../shared/../math_toolbox.h:12:8: warning: 'virtual bool MathToolbox::selectLeaf(int, bool)' was hidden [-Woverloaded-virtual=]
    12 |   bool selectLeaf(int selectedRow, bool quitToolbox) override;
       |        ^~~~~~~~~~
-In file included from apps/rpn/app.h:11,
+In file included from apps/rpn/app.h:12,
                  from apps/rpn/rpn_input_controller.cpp:2:
+apps/rpn/rpn_toolbox.h:17:8: note:   by 'bool Rpn::Toolbox::selectLeaf(int)'
+   17 |   bool selectLeaf(int selectedRow);
+      |        ^~~~~~~~~~
+In file included from apps/rpn/rpn_toolbox.h:6,
+                 from apps/rpn/rpn_toolbox.cpp:1:
+./apps/math_toolbox.h:12:8: warning: 'virtual bool MathToolbox::selectLeaf(int, bool)' was hidden [-Woverloaded-virtual=]
+   12 |   bool selectLeaf(int selectedRow, bool quitToolbox) override;
+      |        ^~~~~~~~~~
 apps/rpn/rpn_toolbox.h:17:8: note:   by 'bool Rpn::Toolbox::selectLeaf(int)'
    17 |   bool selectLeaf(int selectedRow);
       |        ^~~~~~~~~~
@@ -447,7 +447,7 @@ In file included from apps/rpn/../shared/../apps_container.h:10,
 apps/rpn/../shared/../math_toolbox.h:12:8: warning: 'virtual bool MathToolbox::selectLeaf(int, bool)' was hidden [-Woverloaded-virtual=]
    12 |   bool selectLeaf(int selectedRow, bool quitToolbox) override;
       |        ^~~~~~~~~~
-In file included from apps/rpn/app.h:11:
+In file included from apps/rpn/app.h:12:
 apps/rpn/rpn_toolbox.h:17:8: note:   by 'bool Rpn::Toolbox::selectLeaf(int)'
    17 |   bool selectLeaf(int selectedRow);
       |        ^~~~~~~~~~
@@ -498,11 +498,11 @@ CXX     apps/settings/sub_menu/external_controller.o
 CXX     apps/settings/sub_menu/generic_sub_controller.o
 CXX     apps/settings/sub_menu/localization_controller.o
 CXX     apps/settings/sub_menu/math_options_controller.o
+CXX     apps/settings/sub_menu/preferences_controller.o
 apps/settings/sub_menu/exam_mode_controller.cpp: In member function 'virtual void Settings::ExamModeController::willDisplayCellForIndex(HighlightCell*, int)':
 apps/settings/sub_menu/exam_mode_controller.cpp:86:17: warning: unused variable 'preferences' [-Wunused-variable]
    86 |   Preferences * preferences = Preferences::sharedPreferences();
       |                 ^~~~~~~~~~~
-CXX     apps/settings/sub_menu/preferences_controller.o
 CXX     apps/settings/sub_menu/selectable_view_with_messages.o
 CXX     apps/shared/banner_view.o
 CXX     apps/shared/buffer_function_title_cell.o
@@ -528,11 +528,11 @@ CXX     apps/shared/expression_model_store.o
 CXX     apps/shared/float_parameter_controller.o
 CXX     apps/shared/function.o
 CXX     apps/shared/function_app.o
-CXX     apps/shared/function_banner_delegate.o
 apps/shared/expression_model_list_controller.cpp: In member function 'bool Shared::ExpressionModelListController::handleEventOnExpression(Ion::Events::Event)':
 apps/shared/expression_model_list_controller.cpp:187:44: warning: variable 'model' set but not used [-Wunused-but-set-variable]
   187 |     ExpiringPointer<ExpressionModelHandle> model = modelStore()->modelForRecord(record);
       |                                            ^~~~~
+CXX     apps/shared/function_banner_delegate.o
 CXX     apps/shared/function_curve_parameter_controller.o
 CXX     apps/shared/function_expression_cell.o
 CXX     apps/shared/function_go_to_parameter_controller.o
@@ -561,16 +561,17 @@ CXX     apps/shared/memoized_curve_view_range.o
 CXX     apps/shared/message_view.o
 CXX     apps/shared/ok_view.o
 CXX     apps/shared/parameter_text_field_delegate.o
+CXX     apps/shared/poincare_local_pool.o
 CXX     apps/shared/post_and_hardware_tests.o
 CXX     apps/shared/range_1D.o
 CXX     apps/shared/range_parameter_controller.o
-CXX     apps/shared/regular_table_view_data_source.o
-CXX     apps/shared/round_cursor_view.o
-CXX     apps/shared/scrollable_multiple_expressions_view.o
 apps/shared/list_parameter_controller.cpp: In member function 'virtual void Shared::ListParameterController::willDisplayCellForIndex(HighlightCell*, int)':
 apps/shared/list_parameter_controller.cpp:44:22: warning: comparison of integer expressions of different signedness: 'int' and 'size_t' {aka 'unsigned int'} [-Wsign-compare]
    44 |     for(int i = 0; i < Palette::numberOfDataColors(); i++) {
       |                    ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+CXX     apps/shared/regular_table_view_data_source.o
+CXX     apps/shared/round_cursor_view.o
+CXX     apps/shared/scrollable_multiple_expressions_view.o
 CXX     apps/shared/scrollable_two_expressions_cell.o
 CXX     apps/shared/separable.o
 CXX     apps/shared/separator_even_odd_buffer_text_cell.o
@@ -599,8 +600,8 @@ CXX     apps/shared/values_parameter_controller.o
 CXX     apps/shared/vertical_cursor_view.o
 CXX     apps/shared/xy_banner_view.o
 CXX     apps/shared/zoom_and_pan_curve_view_controller.o
-CXX     apps/shared/zoom_curve_view_controller.o
 CXX     apps/shift_alpha_lock_view.o
+CXX     apps/shared/zoom_curve_view_controller.o
 INLINER apps/solver/solver_icon.cpp
 CXX     apps/solver/equation.o
 CXX     apps/solver/equation_list_view.o
@@ -663,6 +664,17 @@ CXX     escher/src/expression_table_cell.o
 CXX     escher/src/expression_table_cell_with_expression.o
 CXX     escher/src/expression_table_cell_with_pointer.o
 CXX     escher/src/expression_view.o
+In file included from escher/src/expression_field.cpp:1:
+escher/include/escher/expression_field.h: In constructor 'ExpressionField::ExpressionField(Responder*, InputEventHandlerDelegate*, TextFieldDelegate*, LayoutFieldDelegate*)':
+escher/include/escher/expression_field.h:55:16: warning: 'ExpressionField::m_inputViewMemoizedHeight' will be initialized after [-Wreorder]
+   55 |   KDCoordinate m_inputViewMemoizedHeight;
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~
+escher/include/escher/expression_field.h:44:13: warning:   'TextField ExpressionField::m_textField' [-Wreorder]
+   44 |   TextField m_textField;
+      |             ^~~~~~~~~~~
+escher/src/expression_field.cpp:9:1: warning:   when initialized here [-Wreorder]
+    9 | ExpressionField::ExpressionField(Responder * parentResponder, InputEventHandlerDelegate * inputEventHandlerDelegate, TextFieldDelegate * textFieldDelegate, LayoutFieldDelegate * layoutFieldDelegate) :
+      | ^~~~~~~~~~~~~~~
 CXX     escher/src/gauge_view.o
 CXX     escher/src/highlight_cell.o
 CXX     escher/src/icon_view.o
@@ -737,30 +749,31 @@ CXX     escher/src/window.o
 CXX     ion/src/device/n0100/boot/rt0.o
 CXX     ion/src/device/n0100/drivers/led.o
 CXX     ion/src/device/n0100/drivers/power.o
-CXX     ion/src/device/n0100/platform_info.o
 CC      ion/src/device/shared/boot/isr.o
+CXX     ion/src/device/n0100/platform_info.o
 CXX     ion/src/device/shared/drivers/bldata.o
+CXX     ion/src/device/shared/drivers/clipboard.o
 <command-line>: warning: "EPSILON_VERSION" redefined
 <command-line>: note: this is the location of the previous definition
 <command-line>: warning: "OMEGA_VERSION" redefined
 <command-line>: note: this is the location of the previous definition
 <command-line>: warning: "UPSILON_VERSION" redefined
 <command-line>: note: this is the location of the previous definition
-CXX     ion/src/device/shared/drivers/clipboard.o
 CXX     ion/src/device/shared/drivers/console_dummy.o
 CXX     ion/src/device/shared/drivers/exam_mode.o
 CXX     ion/src/device/shared/drivers/pcb_version.o
 CXX     ion/src/device/shared/drivers/rtc.o
-CXX     ion/src/device/shared/events.o
+CXX     ion/src/device/shared/drivers/svc_handler.o
 ion/src/device/shared/drivers/bldata.cpp: In member function 'Ion::Device::BootloaderSharedData::BootloaderSharedData()':
 ion/src/device/shared/drivers/bldata.cpp:16:9: warning: 'this_4(D)->m_header' is used uninitialized [-Wuninitialized]
    16 |     if (m_header != Magic) {
       |         ^~~~~~~~
+CXX     ion/src/device/shared/events.o
 CXX     ion/src/device/shared/stack.o
-CXX     ion/src/device/shared/usb/dfu_relocated.o
 ion/src/device/n0100/boot/rt0.cpp:122:55: warning: FP registers might be clobbered despite 'interrupt' attribute: compile with '-mgeneral-regs-only' [-Wattributes]
   122 | void __attribute__((interrupt, noinline)) isr_systick() {
       |                                                       ^
+CXX     ion/src/device/shared/usb/dfu_relocated.o
 CC      ion/src/external/lz4/lz4.o
 CXX     ion/src/shared/collect_registers.o
 CXX     ion/src/shared/console_line.o
@@ -768,8 +781,8 @@ CXX     ion/src/shared/crc32_eat_byte.o
 CXX     ion/src/shared/decompress.o
 CXX     ion/src/shared/events.o
 CXX     ion/src/shared/events_keyboard.o
-CXX     ion/src/shared/events_modifier.o
 CXX     ion/src/shared/internal_storage.o
+CXX     ion/src/shared/events_modifier.o
 CXX     ion/src/shared/keyboard/layout_B2/layout_events.o
 CXX     ion/src/shared/rtc.o
 CXX     ion/src/shared/stack_position.o
@@ -793,15 +806,15 @@ CXX     kandinsky/src/framebuffer.o
 CXX     kandinsky/src/framebuffer_context.o
 CXX     kandinsky/src/ion_context.o
 CXX     kandinsky/src/point.o
-CXX     kandinsky/src/postprocess_gamma_context.o
 CXX     kandinsky/src/postprocess_context.o
+CXX     kandinsky/src/postprocess_gamma_context.o
 CXX     kandinsky/src/postprocess_invert_context.o
 CXX     kandinsky/src/postprocess_zoom_context.o
 CXX     kandinsky/src/rect.o
 CC      liba/src/aeabi-rt/atexit.o
 AS      liba/src/armv7m/longjmp.o
-AS      liba/src/armv7m/setjmp.o
 CC      liba/src/bzero.o
+AS      liba/src/armv7m/setjmp.o
 CC      liba/src/ctype.o
 CC      liba/src/errno.o
 CC      liba/src/external/openbsd/b_exp__D.o
@@ -829,13 +842,13 @@ CC      liba/src/external/openbsd/e_lgamma_r.o
 CC      liba/src/external/openbsd/e_lgammaf_r.o
 CC      liba/src/external/openbsd/e_log.o
 CC      liba/src/external/openbsd/e_log10.o
-CC      liba/src/external/openbsd/e_log2.o
 CC      liba/src/external/openbsd/e_log10f.o
 CC      liba/src/external/openbsd/e_logf.o
+CC      liba/src/external/openbsd/e_log2.o
 CC      liba/src/external/openbsd/e_pow.o
 CC      liba/src/external/openbsd/e_powf.o
-CC      liba/src/external/openbsd/e_rem_pio2.o
 CC      liba/src/external/openbsd/e_rem_pio2f.o
+CC      liba/src/external/openbsd/e_rem_pio2.o
 CC      liba/src/external/openbsd/e_scalb.o
 CC      liba/src/external/openbsd/e_sinh.o
 CC      liba/src/external/openbsd/e_sinhf.o
@@ -848,15 +861,15 @@ CC      liba/src/external/openbsd/k_rem_pio2f.o
 CC      liba/src/external/openbsd/k_sin.o
 CC      liba/src/external/openbsd/k_sinf.o
 CC      liba/src/external/openbsd/k_tan.o
-CC      liba/src/external/openbsd/k_tanf.o
 CC      liba/src/external/openbsd/s_asinh.o
+CC      liba/src/external/openbsd/k_tanf.o
 CC      liba/src/external/openbsd/s_asinhf.o
 CC      liba/src/external/openbsd/s_atan.o
 CC      liba/src/external/openbsd/s_atanf.o
 CC      liba/src/external/openbsd/s_ceil.o
 CC      liba/src/external/openbsd/s_ceilf.o
-CC      liba/src/external/openbsd/s_copysign.o
 CC      liba/src/external/openbsd/s_copysignf.o
+CC      liba/src/external/openbsd/s_copysign.o
 CC      liba/src/external/openbsd/s_cos.o
 CC      liba/src/external/openbsd/s_cosf.o
 CC      liba/src/external/openbsd/s_erf.o
@@ -919,8 +932,9 @@ CXX     poincare/src/arc_sine.o
 CXX     poincare/src/arc_tangent.o
 CXX     poincare/src/arithmetic.o
 CXX     poincare/src/based_integer.o
-CXX     poincare/src/binom_cdf.o
 CXX     poincare/src/beta_function.o
+CXX     poincare/src/binary_operation.o
+CXX     poincare/src/binom_cdf.o
 CXX     poincare/src/binom_pdf.o
 CXX     poincare/src/binomial_coefficient.o
 CXX     poincare/src/binomial_coefficient_layout.o
@@ -954,8 +968,8 @@ CXX     poincare/src/exception_checkpoint.o
 CXX     poincare/src/expression.o
 CXX     poincare/src/expression_node.o
 CXX     poincare/src/factor.o
-CXX     poincare/src/factorial.o
 CXX     poincare/src/float.o
+CXX     poincare/src/factorial.o
 CXX     poincare/src/floor.o
 CXX     poincare/src/frac_part.o
 CXX     poincare/src/fraction_layout.o
@@ -1050,8 +1064,8 @@ CXX     poincare/src/symbol.o
 CXX     poincare/src/symbol_abstract.o
 CXX     poincare/src/tangent.o
 CXX     poincare/src/tree_handle.o
-CXX     poincare/src/tree_pool.o
 CXX     poincare/src/tree_node.o
+CXX     poincare/src/tree_pool.o
 CXX     poincare/src/trigonometry.o
 CXX     poincare/src/trigonometry_cheat_table.o
 CXX     poincare/src/undefined.o
@@ -1093,23 +1107,14 @@ CXX     python/port/mod/turtle/turtle.o
 CC      python/port/mphalport.o
 CXX     python/port/port.o
 CC      python/port/stackctrl.o
-CC      python/src/extmod/modurandom.o
-python/port/stackctrl.c: In function 'mp_stack_ctrl_init':
-python/port/stackctrl.c:35:32: warning: storing the address of local variable 'stack_dummy' in 'mp_state_ctx.thread.stack_top' [-Wdangling-pointer=]
-   35 |     MP_STATE_THREAD(stack_top) = (char*)&stack_dummy;
-python/port/stackctrl.c:34:18: note: 'stack_dummy' declared here
-   34 |     volatile int stack_dummy;
-      |                  ^~~~~~~~~~~
-In file included from python/port/stackctrl.c:27:
-python/src/py/mpstate.h:323:23: note: 'mp_state_ctx' declared here
-  323 | extern mp_state_ctx_t mp_state_ctx;
-      |                       ^~~~~~~~~~~~
+CC      python/src/extmod/modrandom.o
 CC      python/src/py/argcheck.o
 CC      python/src/py/asmarm.o
 CC      python/src/py/asmbase.o
+CC      python/src/py/asmrv32.o
 CC      python/src/py/asmthumb.o
-CC      python/src/py/asmx86.o
 CC      python/src/py/asmx64.o
+CC      python/src/py/asmx86.o
 CC      python/src/py/asmxtensa.o
 CC      python/src/py/bc.o
 CC      python/src/py/binary.o
@@ -1117,12 +1122,16 @@ CC      python/src/py/builtinevex.o
 CC      python/src/py/builtinhelp.o
 CC      python/src/py/builtinimport.o
 CC      python/src/py/compile.o
+CC      python/src/py/cstack.o
 CC      python/src/py/emitbc.o
 CC      python/src/py/emitcommon.o
 CC      python/src/py/emitglue.o
+CC      python/src/py/emitinlinerv32.o
 CC      python/src/py/emitinlinethumb.o
 CC      python/src/py/emitinlinextensa.o
 CC      python/src/py/emitnarm.o
+CC      python/src/py/emitndebug.o
+CC      python/src/py/emitnrv32.o
 CC      python/src/py/emitnthumb.o
 CC      python/src/py/emitnx64.o
 CC      python/src/py/emitnx86.o
@@ -1131,13 +1140,14 @@ CC      python/src/py/emitnxtensawin.o
 CC      python/src/py/formatfloat.o
 CC      python/src/py/frozenmod.o
 CC      python/src/py/gc.o
-CC      python/src/py/lexer.o
 CC      python/src/py/malloc.o
+CC      python/src/py/lexer.o
 CC      python/src/py/map.o
 CC      python/src/py/modarray.o
 CC      python/src/py/modbuiltins.o
 CC      python/src/py/modcmath.o
 CC      python/src/py/modcollections.o
+CC      python/src/py/moderrno.o
 CC      python/src/py/modgc.o
 CC      python/src/py/modio.o
 CC      python/src/py/modmath.o
@@ -1145,15 +1155,17 @@ CC      python/src/py/modmicropython.o
 CC      python/src/py/modstruct.o
 CC      python/src/py/modsys.o
 CC      python/src/py/modthread.o
-CC      python/src/py/moduerrno.o
 CC      python/src/py/mpprint.o
 CC      python/src/py/mpstate.o
 CC      python/src/py/mpz.o
 CC      python/src/py/nativeglue.o
 CC      python/src/py/nlr.o
 CC      python/src/py/nlraarch64.o
+CC      python/src/py/nlrmips.o
 CC      python/src/py/nlrpowerpc.o
+CC      python/src/py/nlrrv32.o
 CC      python/src/py/nlrsetjmp.o
+CC      python/src/py/nlrrv64.o
 CC      python/src/py/nlrthumb.o
 CC      python/src/py/nlrx64.o
 CC      python/src/py/nlrx86.o
@@ -1165,6 +1177,7 @@ CC      python/src/py/objbool.o
 CC      python/src/py/objboundmeth.o
 CC      python/src/py/objcell.o
 CC      python/src/py/objclosure.o
+CC      python/src/py/objcode.o
 CC      python/src/py/objcomplex.o
 CC      python/src/py/objdeque.o
 CC      python/src/py/objdict.o
@@ -1189,6 +1202,7 @@ CC      python/src/py/objproperty.o
 CC      python/src/py/objrange.o
 CC      python/src/py/objreversed.o
 CC      python/src/py/objset.o
+CC      python/src/py/objringio.o
 CC      python/src/py/objsingleton.o
 CC      python/src/py/objslice.o
 CC      python/src/py/objstr.o
@@ -1199,8 +1213,8 @@ CC      python/src/py/objtype.o
 CC      python/src/py/objzip.o
 CC      python/src/py/opmethods.o
 CC      python/src/py/pairheap.o
-CC      python/src/py/parsenum.o
 CC      python/src/py/parse.o
+CC      python/src/py/parsenum.o
 CC      python/src/py/parsenumbase.o
 CC      python/src/py/persistentcode.o
 CC      python/src/py/profile.o
@@ -1243,7 +1257,6 @@ CXX     apps/solver/app.o
 CXX     apps/statistics/app.o
 CXX     apps/title_bar_view.o
 CXX     bootloader/computer.o
-CXX     kandinsky/fonts/ItalicLargeFontExtended.o
 In file included from apps/rpn/../shared/../apps_container.h:10,
                  from apps/rpn/../shared/text_field_delegate_app.h:8,
                  from apps/rpn/app.h:6,
@@ -1251,10 +1264,11 @@ In file included from apps/rpn/../shared/../apps_container.h:10,
 apps/rpn/../shared/../math_toolbox.h:12:8: warning: 'virtual bool MathToolbox::selectLeaf(int, bool)' was hidden [-Woverloaded-virtual=]
    12 |   bool selectLeaf(int selectedRow, bool quitToolbox) override;
       |        ^~~~~~~~~~
-In file included from apps/rpn/app.h:11:
+In file included from apps/rpn/app.h:12:
 apps/rpn/rpn_toolbox.h:17:8: note:   by 'bool Rpn::Toolbox::selectLeaf(int)'
    17 |   bool selectLeaf(int selectedRow);
       |        ^~~~~~~~~~
+CXX     kandinsky/fonts/ItalicLargeFontExtended.o
 CXX     kandinsky/fonts/ItalicSmallFontExtended.o
 CXX     kandinsky/fonts/LargeFontExtended.o
 CXX     kandinsky/fonts/SmallFontExtended.o
@@ -1265,7 +1279,97 @@ CXX     apps/on_boarding/logo_view.o
 OBJCOPY ion/src/device/shared/usb/dfu.o
 CXX     apps/atomic/app.o
 LD      epsilon.onboarding.elf
-/usr/lib/gcc/arm-none-eabi/13.2.0/../../../../arm-none-eabi/bin/ld: warning: output/release/device/n0100/epsilon.onboarding.elf has a LOAD segment with RWX permissions
+python/src/py/obj.h:905:28: warning: type of 'mp_type_TypeError' does not match original declaration [-Wlto-type-mismatch]
+  905 | extern const mp_obj_type_t mp_type_TypeError;
+      |                            ^
+python/src/py/objexcept.c:358:3: note: 'mp_type_TypeError' was previously declared here
+  358 |   MP_DEFINE_EXCEPTION(TypeError, Exception)
+      |   ^
+python/src/py/obj.h:840:28: warning: type of 'mp_type_list' does not match original declaration [-Wlto-type-mismatch]
+  840 | extern const mp_obj_type_t mp_type_list;
+      |                            ^
+python/src/py/objlist.c:454:1: note: 'mp_type_list' was previously declared here
+  454 | MP_DEFINE_CONST_OBJ_TYPE(
+      | ^
+python/src/py/obj.h:839:28: warning: type of 'mp_type_tuple' does not match original declaration [-Wlto-type-mismatch]
+  839 | extern const mp_obj_type_t mp_type_tuple;
+      |                            ^
+python/src/py/objtuple.c:224:1: note: 'mp_type_tuple' was previously declared here
+  224 | MP_DEFINE_CONST_OBJ_TYPE(
+      | ^
+python/src/py/obj.h:857:28: warning: type of 'mp_type_fun_builtin_0' does not match original declaration [-Wlto-type-mismatch]
+  857 | extern const mp_obj_type_t mp_type_fun_builtin_0;
+      |                            ^
+python/src/py/objfun.c:61:1: note: 'mp_type_fun_builtin_0' was previously declared here
+   61 | MP_DEFINE_CONST_OBJ_TYPE(
+      | ^
+python/src/py/obj.h:845:28: warning: type of 'mp_type_dict' does not match original declaration [-Wlto-type-mismatch]
+  845 | extern const mp_obj_type_t mp_type_dict;
+      |                            ^
+python/src/py/objdict.c:615:1: note: 'mp_type_dict' was previously declared here
+  615 | MP_DEFINE_CONST_OBJ_TYPE(
+      | ^
+python/src/py/obj.h:867:28: warning: type of 'mp_type_module' does not match original declaration [-Wlto-type-mismatch]
+  867 | extern const mp_obj_type_t mp_type_module;
+      |                            ^
+python/src/py/objmodule.c:114:1: note: 'mp_type_module' was previously declared here
+  114 | MP_DEFINE_CONST_OBJ_TYPE(
+      | ^
+python/src/py/obj.h:859:28: warning: type of 'mp_type_fun_builtin_2' does not match original declaration [-Wlto-type-mismatch]
+  859 | extern const mp_obj_type_t mp_type_fun_builtin_2;
+      |                            ^
+python/src/py/objfun.c:85:1: note: 'mp_type_fun_builtin_2' was previously declared here
+   85 | MP_DEFINE_CONST_OBJ_TYPE(
+      | ^
+python/src/py/obj.h:858:28: warning: type of 'mp_type_fun_builtin_1' does not match original declaration [-Wlto-type-mismatch]
+  858 | extern const mp_obj_type_t mp_type_fun_builtin_1;
+      |                            ^
+python/src/py/objfun.c:73:1: note: 'mp_type_fun_builtin_1' was previously declared here
+   73 | MP_DEFINE_CONST_OBJ_TYPE(
+      | ^
+python/src/py/obj.h:828:28: warning: type of 'mp_type_type' does not match original declaration [-Wlto-type-mismatch]
+  828 | extern const mp_obj_type_t mp_type_type;
+      |                            ^
+python/src/py/objtype.c:1158:1: note: 'mp_type_type' was previously declared here
+ 1158 | MP_DEFINE_CONST_OBJ_TYPE(
+      | ^
+python/src/py/obj.h:834:28: warning: type of 'mp_type_bytes' does not match original declaration [-Wlto-type-mismatch]
+  834 | extern const mp_obj_type_t mp_type_bytes;
+      |                            ^
+python/src/py/objstr.c:2200:1: note: 'mp_type_bytes' was previously declared here
+ 2200 | MP_DEFINE_CONST_OBJ_TYPE(
+      | ^
+python/src/py/obj.h:833:28: warning: type of 'mp_type_str' does not match original declaration [-Wlto-type-mismatch]
+  833 | extern const mp_obj_type_t mp_type_str;
+      |                            ^
+python/src/py/objstrunicode.c:232:1: note: 'mp_type_str' was previously declared here
+  232 | MP_DEFINE_CONST_OBJ_TYPE(
+      | ^
+python/src/py/obj.h:876:28: warning: type of 'mp_type_polymorph_iter' does not match original declaration [-Wlto-type-mismatch]
+  876 | extern const mp_obj_type_t mp_type_polymorph_iter;
+      |                            ^
+python/src/py/objpolyiter.c:48:1: note: 'mp_type_polymorph_iter' was previously declared here
+   48 | MP_DEFINE_CONST_OBJ_TYPE(
+      | ^
+python/src/py/obj.h:831:28: warning: type of 'mp_type_bool' does not match original declaration [-Wlto-type-mismatch]
+  831 | extern const mp_obj_type_t mp_type_bool;
+      |                            ^
+python/src/py/objbool.c:87:1: note: 'mp_type_bool' was previously declared here
+   87 | MP_DEFINE_CONST_OBJ_TYPE(
+      | ^
+python/src/py/obj.h:832:28: warning: type of 'mp_type_int' does not match original declaration [-Wlto-type-mismatch]
+  832 | extern const mp_obj_type_t mp_type_int;
+      |                            ^
+python/src/py/objint.c:487:1: note: 'mp_type_int' was previously declared here
+  487 | MP_DEFINE_CONST_OBJ_TYPE(
+      | ^
+python/src/py/obj.h:861:28: warning: type of 'mp_type_fun_builtin_var' does not match original declaration [-Wlto-type-mismatch]
+  861 | extern const mp_obj_type_t mp_type_fun_builtin_var;
+      |                            ^
+python/src/py/objfun.c:127:1: note: 'mp_type_fun_builtin_var' was previously declared here
+  127 | MP_DEFINE_CONST_OBJ_TYPE(
+      | ^
+/usr/arm-none-eabi/bin/ld: warning: output/release/device/n0100/epsilon.onboarding.elf has a LOAD segment with RWX permissions
 Building an internal binary for     output/release/device/n0100/epsilon.onboarding.elf
 Padding output/release/device/n0100/epsilon.onboarding.internal.bin
 rm -rf output/release/device/n0100/binpack
@@ -1284,7 +1388,7 @@ binpack/epsilon.onboarding.internal.bin.sha256
 [91m[36m         /_/                                   
 [0;34m          - When Epsiloff and Omegout          [0m
 
-[32mBuilding U1.1.2-E15.5.0
+[32mBuilding U1.2.0-E15.5.0
 [32m  Targeting Numworks n0100
 [32m    Building on Linux amd64
 [0m[39m
